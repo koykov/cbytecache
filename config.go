@@ -16,7 +16,7 @@ type Config struct {
 
 	// Hasher calculates uint64 hash of entries keys.
 	// Mandatory param.
-	Hasher hash.Hasher
+	Hasher hash.Hasher[string]
 	// Buckets represents buckets (data shards) count. Must be power of two.
 	// Mandatory param.
 	Buckets uint
@@ -96,7 +96,7 @@ func (c *Config) Copy() *Config {
 }
 
 // DefaultConfig makes config with default params.
-func DefaultConfig(expire time.Duration, hasher hash.Hasher, capacity MemorySize) *Config {
+func DefaultConfig(expire time.Duration, hasher hash.Hasher[string], capacity MemorySize) *Config {
 	c := Config{
 		Capacity:       capacity,
 		Hasher:         hasher,

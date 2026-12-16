@@ -1,9 +1,7 @@
 package cbytecache
 
 import (
-	"reflect"
-
-	"github.com/koykov/cbyte"
+	"github.com/koykov/cbyte/v2"
 	"github.com/koykov/indirect"
 )
 
@@ -12,7 +10,7 @@ import (
 // Arena is minimal block of cache memory. All alloc/reset/fill/release operations can manipulate only the entire arena.
 type arena struct {
 	id uint32
-	h  reflect.SliceHeader
+	h  cbyte.SliceHeader
 	// Previous/next arenas indices.
 	p, n int64
 	// Raw queue pointer.
@@ -47,12 +45,12 @@ func (a *arena) write(b []byte) (n int) {
 //
 // Caution! No bounds check control. External code must guarantee bounds safety.
 func (a *arena) read(offset, length uint32) []byte {
-	h := reflect.SliceHeader{
+	h := cbyte.SliceHeader{
 		Data: a.h.Data + uintptr(offset),
 		Len:  int(length),
 		Cap:  int(length),
 	}
-	return cbyte.Bytes(h)
+	return h.Bytes()
 }
 
 // Get free space offset (or length of using space).
@@ -132,7 +130,7 @@ func (a *arena) reset() {
 //
 // Arena object doesn't destroy. Using it afterward is unsafe.
 func (a *arena) release() {
-	cbyte.ReleaseHeader(a.h)
+	a.h.Release()
 	a.h.Data, a.h.Len, a.h.Cap = 0, 0, 0
 }
 

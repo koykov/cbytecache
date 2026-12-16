@@ -3,7 +3,7 @@ package cbytecache
 import (
 	"unsafe"
 
-	"github.com/koykov/cbyte"
+	"github.com/koykov/cbyte/v2"
 )
 
 // Circular queue of bucket's arenas.
@@ -61,7 +61,7 @@ func (q *arenaQueue) alloc(prev *arena, cap uint32) (a *arena) {
 		a = &q.buf[q.len()-1]
 	}
 	// Alloc memory.
-	a.h = cbyte.InitHeader(0, int(cap))
+	a.h, _ = cbyte.InitHeader(0, int(cap))
 	// Link prev/new arena.
 	a.setPrev(prev)
 	if prev != nil {

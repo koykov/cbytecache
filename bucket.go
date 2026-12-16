@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/koykov/byteconv"
-	"github.com/koykov/cbytebuf"
+	"github.com/koykov/cbytebuf/v2"
 )
 
 // Cache bucket.
